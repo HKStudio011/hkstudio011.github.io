@@ -55,9 +55,9 @@ Each existing `<div class="container my-5">` gets a stable id and a shared struc
     <button type="button" class="section-toggle" @onclick="() => ToggleSection("threads")"
             aria-expanded="@AriaExpanded("threads")" aria-controls="threads-body">
         <span>🧵 Threads</span>
-        <span class="section-chevron @(IsExpanded("threads") ? "open" : "")">▾</span>
+        <span class="section-chevron @(IsExpanded("threads") ? "open" : "")" aria-hidden="true">▾</span>
     </button>
-    <div class="section-body @(IsExpanded("threads") ? "open" : "")">
+    <div class="section-body @(IsExpanded("threads") ? "open" : "")" id="threads-body">
         <div class="section-body-inner">
             <!-- existing row g-4 cards -->
         </div>

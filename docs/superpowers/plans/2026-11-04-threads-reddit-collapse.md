@@ -364,6 +364,8 @@ Run: `dotnet run --project "User Site/User Site.csproj" --launch-profile http` a
 - Open Threads + Reddit, reload: both remain open.
 - Set storage to `[]`, reload: all nine collapsed; reopening one persists.
 - Set storage to `not-json`, reload: defaults apply, no console errors.
+- `aria-expanded` on every toggle reads exactly `"true"` or `"false"` in both states.
+- Collapsed sections: Tab never lands on a link inside them and `visibility` is `hidden` once the collapse animation ends; expanding restores focusability.
 - Expand GitHub: static org card, repo cards, sorting and pagination all work.
 - Threads `href`s render one `@` each; all ten new links open the correct profile.
 - No errors in the browser console.
