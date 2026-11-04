@@ -36,11 +36,17 @@
                     <div class="container my-5">
                         <!-- Tiêu đề -->
                         <h2 class="tw:text-2xl tw:!font-bold tw:!text-white tw:!mb-6 d-flex align-items-center">
-                            ▶️ YouTube
+                            <button type="button" class="section-toggle" @onclick='() => ToggleSection("youtube")'
+                                    aria-expanded="@IsExpanded("youtube")" aria-controls="youtube-body">
+                                <span>▶️ YouTube</span>
+                                <span class="section-chevron @(IsExpanded("youtube") ? "open" : "")" aria-hidden="true">▾</span>
+                            </button>
                         </h2>
 
                         <!-- Grid -->
-                        <div class="row g-4">
+                        <div class="section-body @(IsExpanded("youtube") ? "open" : "")" id="youtube-body">
+                            <div class="section-body-inner">
+                                <div class="row g-4">
                             <!-- Card 1 -->
                             <div class="col-12 col-md-6 col-lg-4">
                                 <div
@@ -126,6 +132,8 @@
                                         </a>
                                     </div>
                                 </div>
+                            </div>
+                        </div>
                             </div>
                         </div>
                     </div>
@@ -692,6 +700,45 @@
 .donate-btn {
     animation: heartbeat 2s ease-in-out infinite;
 }
+.section-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    width: 100%;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+.section-toggle:focus-visible {
+    outline: 2px solid #7c3aed;
+    outline-offset: 4px;
+    border-radius: 4px;
+}
+.section-chevron {
+    display: inline-block;
+    font-size: 1.25rem;
+    transition: transform .2s ease;
+}
+.section-chevron.open {
+    transform: rotate(180deg);
+}
+.section-body {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows .25s ease;
+}
+.section-body.open {
+    grid-template-rows: 1fr;
+}
+.section-body-inner {
+    min-height: 0;
+    overflow: hidden;
+}
 </style>
 
 <script type="module">
@@ -716,6 +763,60 @@
     private int _errorCode;
     private string _sortBy = "updated";
     private string _direction = "desc";
+
+    private const string ExpandedSectionsStorageKey = "hk-expanded-sections";
+
+    private static readonly HashSet<string> ValidSectionIds = new()
+    {
+        "youtube", "tiktok", "facebook", "instagram", "x", "threads", "reddit", "github", "email"
+    };
+
+    private readonly HashSet<string> _expandedSections = new() { "youtube" };
+
+    private bool IsExpanded(string sectionId) => _expandedSections.Contains(sectionId);
+
+    private async Task ToggleSection(string sectionId)
+    {
+        if (!_expandedSections.Remove(sectionId))
+            _expandedSections.Add(sectionId);
+
+        try
+        {
+            var json = System.Text.Json.JsonSerializer.Serialize(_expandedSections.ToArray());
+            await JS.InvokeVoidAsync("localStorage.setItem", ExpandedSectionsStorageKey, json);
+        }
+        catch
+        {
+            // localStorage unavailable — toggling still works for this session.
+        }
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender)
+            return;
+
+        try
+        {
+            var stored = await JS.InvokeAsync<string?>("localStorage.getItem", ExpandedSectionsStorageKey);
+            if (stored is null)
+                return;
+
+            var ids = System.Text.Json.JsonSerializer.Deserialize<string[]>(stored);
+            if (ids is null)
+                return;
+
+            _expandedSections.Clear();
+            foreach (var id in ids.Where(ValidSectionIds.Contains))
+                _expandedSections.Add(id);
+
+            await InvokeAsync(StateHasChanged);
+        }
+        catch
+        {
+            // localStorage unavailable or malformed — keep defaults.
+        }
+    }
 
     [Inject]
     private GitHubService GitHubService { get; set; } = default!;
