@@ -560,9 +560,15 @@
                     <!-- Nhóm GitHub -->
                     <div class="container my-5">
                         <h2 class="tw:text-2xl tw:!font-bold tw:!text-white tw:!mb-6 d-flex align-items-center">
-                            💻 GitHub
+                            <button type="button" class="section-toggle" @onclick='() => ToggleSection("github")'
+                                    aria-expanded="@IsExpanded("github")" aria-controls="github-body">
+                                <span>💻 GitHub</span>
+                                <span class="section-chevron @(IsExpanded("github") ? "open" : "")" aria-hidden="true">▾</span>
+                            </button>
                         </h2>
 
+                        <div class="section-body @(IsExpanded("github") ? "open" : "")" id="github-body">
+                            <div class="section-body-inner">
                         <!-- Static org card -->
                         <div class="row g-4 mb-4">
                             <div class="col-12 col-md-6 col-lg-4">
@@ -670,16 +676,24 @@
  }
 
                         }
+                            </div>
+                        </div>
                     </div>
                     <!-- Nhóm Email -->
                     <div class="container my-5">
                         <!-- Tiêu đề -->
                         <h2 class="tw:text-2xl tw:!font-bold tw:!text-white tw:!mb-6 d-flex align-items-center">
-                            📧 Email
+                            <button type="button" class="section-toggle" @onclick='() => ToggleSection("email")'
+                                    aria-expanded="@IsExpanded("email")" aria-controls="email-body">
+                                <span>📧 Email</span>
+                                <span class="section-chevron @(IsExpanded("email") ? "open" : "")" aria-hidden="true">▾</span>
+                            </button>
                         </h2>
 
                         <!-- Grid -->
-                        <div class="row g-4">
+                        <div class="section-body @(IsExpanded("email") ? "open" : "")" id="email-body">
+                            <div class="section-body-inner">
+                                <div class="row g-4">
                             <!-- Card 1 -->
                             <div class="col-12 col-md-6 col-lg-4">
                                 <div
@@ -697,6 +711,8 @@
                                         </a>
                                     </div>
                                 </div>
+                            </div>
+                        </div>
                             </div>
                         </div>
                     </div>
