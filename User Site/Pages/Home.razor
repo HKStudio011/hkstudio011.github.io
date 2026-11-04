@@ -141,11 +141,17 @@
                     <div class="container my-5">
                         <!-- Tiêu đề -->
                         <h2 class="tw:text-2xl tw:!font-bold tw:!text-white tw:!mb-6 d-flex align-items-center">
-                            🎵 TikTok
+                            <button type="button" class="section-toggle" @onclick='() => ToggleSection("tiktok")'
+                                    aria-expanded="@IsExpanded("tiktok")" aria-controls="tiktok-body">
+                                <span>🎵 TikTok</span>
+                                <span class="section-chevron @(IsExpanded("tiktok") ? "open" : "")" aria-hidden="true">▾</span>
+                            </button>
                         </h2>
 
                         <!-- Grid -->
-                        <div class="row g-4">
+                        <div class="section-body @(IsExpanded("tiktok") ? "open" : "")" id="tiktok-body">
+                            <div class="section-body-inner">
+                                <div class="row g-4">
                             <!-- Card 1 -->
                             <div class="col-12 col-md-6 col-lg-4">
                                 <div
@@ -233,16 +239,24 @@
                                 </div>
                             </div>
                         </div>
+                            </div>
+                        </div>
                     </div>
                     <!-- Nhóm Facebook -->
                     <div class="container my-5">
                         <!-- Tiêu đề -->
                         <h2 class="tw:text-2xl tw:!font-bold tw:!text-white tw:!mb-6 d-flex align-items-center">
-                            👍 Facebook
+                            <button type="button" class="section-toggle" @onclick='() => ToggleSection("facebook")'
+                                    aria-expanded="@IsExpanded("facebook")" aria-controls="facebook-body">
+                                <span>👍 Facebook</span>
+                                <span class="section-chevron @(IsExpanded("facebook") ? "open" : "")" aria-hidden="true">▾</span>
+                            </button>
                         </h2>
 
                         <!-- Grid -->
-                        <div class="row g-4">
+                        <div class="section-body @(IsExpanded("facebook") ? "open" : "")" id="facebook-body">
+                            <div class="section-body-inner">
+                                <div class="row g-4">
                             <!-- Card 1 -->
                             <div class="col-12 col-md-6 col-lg-4">
                                 <div
@@ -330,16 +344,24 @@
                                 </div>
                             </div>
                         </div>
+                            </div>
+                        </div>
                     </div>
                     <!-- Nhóm Instagram -->
                     <div class="container my-5">
                         <!-- Tiêu đề -->
                         <h2 class="tw:text-2xl tw:!font-bold tw:!text-white tw:!mb-6 d-flex align-items-center">
-                            📸 Instagram
+                            <button type="button" class="section-toggle" @onclick='() => ToggleSection("instagram")'
+                                    aria-expanded="@IsExpanded("instagram")" aria-controls="instagram-body">
+                                <span>📸 Instagram</span>
+                                <span class="section-chevron @(IsExpanded("instagram") ? "open" : "")" aria-hidden="true">▾</span>
+                            </button>
                         </h2>
 
                         <!-- Grid -->
-                        <div class="row g-4">
+                        <div class="section-body @(IsExpanded("instagram") ? "open" : "")" id="instagram-body">
+                            <div class="section-body-inner">
+                                <div class="row g-4">
                             <!-- Card 1 -->
                             <div class="col-12 col-md-6 col-lg-4">
                                 <div
@@ -427,16 +449,24 @@
                                 </div>
                             </div>
                         </div>
+                            </div>
+                        </div>
                     </div>
                     <!-- Nhóm X (Twitter) -->
                     <div class="container my-5">
                         <!-- Tiêu đề -->
                         <h2 class="tw:text-2xl tw:!font-bold tw:!text-white tw:!mb-6 d-flex align-items-center">
-                            🐦 X (Twitter)
+                            <button type="button" class="section-toggle" @onclick='() => ToggleSection("x")'
+                                    aria-expanded="@IsExpanded("x")" aria-controls="x-body">
+                                <span>🐦 X (Twitter)</span>
+                                <span class="section-chevron @(IsExpanded("x") ? "open" : "")" aria-hidden="true">▾</span>
+                            </button>
                         </h2>
 
                         <!-- Grid -->
-                        <div class="row g-4">
+                        <div class="section-body @(IsExpanded("x") ? "open" : "")" id="x-body">
+                            <div class="section-body-inner">
+                                <div class="row g-4">
                             <!-- Card 1 -->
                             <div class="col-12 col-md-6 col-lg-4">
                                 <div
@@ -522,6 +552,8 @@
                                         </a>
                                     </div>
                                 </div>
+                            </div>
+                        </div>
                             </div>
                         </div>
                     </div>
