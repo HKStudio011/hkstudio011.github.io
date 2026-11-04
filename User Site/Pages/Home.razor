@@ -37,7 +37,7 @@
                         <!-- Tiêu đề -->
                         <h2 class="tw:text-2xl tw:!font-bold tw:!text-white tw:!mb-6 d-flex align-items-center">
                             <button type="button" class="section-toggle" @onclick='() => ToggleSection("youtube")'
-                                    aria-expanded="@IsExpanded("youtube")" aria-controls="youtube-body">
+                                    aria-expanded="@AriaExpanded("youtube")" aria-controls="youtube-body">
                                 <span>▶️ YouTube</span>
                                 <span class="section-chevron @(IsExpanded("youtube") ? "open" : "")" aria-hidden="true">▾</span>
                             </button>
@@ -142,7 +142,7 @@
                         <!-- Tiêu đề -->
                         <h2 class="tw:text-2xl tw:!font-bold tw:!text-white tw:!mb-6 d-flex align-items-center">
                             <button type="button" class="section-toggle" @onclick='() => ToggleSection("tiktok")'
-                                    aria-expanded="@IsExpanded("tiktok")" aria-controls="tiktok-body">
+                                    aria-expanded="@AriaExpanded("tiktok")" aria-controls="tiktok-body">
                                 <span>🎵 TikTok</span>
                                 <span class="section-chevron @(IsExpanded("tiktok") ? "open" : "")" aria-hidden="true">▾</span>
                             </button>
@@ -247,7 +247,7 @@
                         <!-- Tiêu đề -->
                         <h2 class="tw:text-2xl tw:!font-bold tw:!text-white tw:!mb-6 d-flex align-items-center">
                             <button type="button" class="section-toggle" @onclick='() => ToggleSection("facebook")'
-                                    aria-expanded="@IsExpanded("facebook")" aria-controls="facebook-body">
+                                    aria-expanded="@AriaExpanded("facebook")" aria-controls="facebook-body">
                                 <span>👍 Facebook</span>
                                 <span class="section-chevron @(IsExpanded("facebook") ? "open" : "")" aria-hidden="true">▾</span>
                             </button>
@@ -352,7 +352,7 @@
                         <!-- Tiêu đề -->
                         <h2 class="tw:text-2xl tw:!font-bold tw:!text-white tw:!mb-6 d-flex align-items-center">
                             <button type="button" class="section-toggle" @onclick='() => ToggleSection("instagram")'
-                                    aria-expanded="@IsExpanded("instagram")" aria-controls="instagram-body">
+                                    aria-expanded="@AriaExpanded("instagram")" aria-controls="instagram-body">
                                 <span>📸 Instagram</span>
                                 <span class="section-chevron @(IsExpanded("instagram") ? "open" : "")" aria-hidden="true">▾</span>
                             </button>
@@ -457,7 +457,7 @@
                         <!-- Tiêu đề -->
                         <h2 class="tw:text-2xl tw:!font-bold tw:!text-white tw:!mb-6 d-flex align-items-center">
                             <button type="button" class="section-toggle" @onclick='() => ToggleSection("x")'
-                                    aria-expanded="@IsExpanded("x")" aria-controls="x-body">
+                                    aria-expanded="@AriaExpanded("x")" aria-controls="x-body">
                                 <span>🐦 X (Twitter)</span>
                                 <span class="section-chevron @(IsExpanded("x") ? "open" : "")" aria-hidden="true">▾</span>
                             </button>
@@ -562,7 +562,7 @@
                         <!-- Tiêu đề -->
                         <h2 class="tw:text-2xl tw:!font-bold tw:!text-white tw:!mb-6 d-flex align-items-center">
                             <button type="button" class="section-toggle" @onclick='() => ToggleSection("threads")'
-                                    aria-expanded="@IsExpanded("threads")" aria-controls="threads-body">
+                                    aria-expanded="@AriaExpanded("threads")" aria-controls="threads-body">
                                 <span>🧵 Threads</span>
                                 <span class="section-chevron @(IsExpanded("threads") ? "open" : "")" aria-hidden="true">▾</span>
                             </button>
@@ -667,7 +667,7 @@
                         <!-- Tiêu đề -->
                         <h2 class="tw:text-2xl tw:!font-bold tw:!text-white tw:!mb-6 d-flex align-items-center">
                             <button type="button" class="section-toggle" @onclick='() => ToggleSection("reddit")'
-                                    aria-expanded="@IsExpanded("reddit")" aria-controls="reddit-body">
+                                    aria-expanded="@AriaExpanded("reddit")" aria-controls="reddit-body">
                                 <span>👽 Reddit</span>
                                 <span class="section-chevron @(IsExpanded("reddit") ? "open" : "")" aria-hidden="true">▾</span>
                             </button>
@@ -771,7 +771,7 @@
                     <div class="container my-5">
                         <h2 class="tw:text-2xl tw:!font-bold tw:!text-white tw:!mb-6 d-flex align-items-center">
                             <button type="button" class="section-toggle" @onclick='() => ToggleSection("github")'
-                                    aria-expanded="@IsExpanded("github")" aria-controls="github-body">
+                                    aria-expanded="@AriaExpanded("github")" aria-controls="github-body">
                                 <span>💻 GitHub</span>
                                 <span class="section-chevron @(IsExpanded("github") ? "open" : "")" aria-hidden="true">▾</span>
                             </button>
@@ -894,7 +894,7 @@
                         <!-- Tiêu đề -->
                         <h2 class="tw:text-2xl tw:!font-bold tw:!text-white tw:!mb-6 d-flex align-items-center">
                             <button type="button" class="section-toggle" @onclick='() => ToggleSection("email")'
-                                    aria-expanded="@IsExpanded("email")" aria-controls="email-body">
+                                    aria-expanded="@AriaExpanded("email")" aria-controls="email-body">
                                 <span>📧 Email</span>
                                 <span class="section-chevron @(IsExpanded("email") ? "open" : "")" aria-hidden="true">▾</span>
                             </button>
@@ -988,10 +988,13 @@
 .section-body {
     display: grid;
     grid-template-rows: 0fr;
-    transition: grid-template-rows .25s ease;
+    visibility: hidden;
+    transition: grid-template-rows .25s ease, visibility 0s linear .25s;
 }
 .section-body.open {
     grid-template-rows: 1fr;
+    visibility: visible;
+    transition: grid-template-rows .25s ease, visibility 0s;
 }
 .section-body-inner {
     min-height: 0;
@@ -1032,6 +1035,8 @@
     private readonly HashSet<string> _expandedSections = new() { "youtube" };
 
     private bool IsExpanded(string sectionId) => _expandedSections.Contains(sectionId);
+
+    private string AriaExpanded(string sectionId) => IsExpanded(sectionId) ? "true" : "false";
 
     private async Task ToggleSection(string sectionId)
     {

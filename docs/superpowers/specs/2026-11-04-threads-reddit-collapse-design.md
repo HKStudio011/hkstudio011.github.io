@@ -52,8 +52,8 @@ Each existing `<div class="container my-5">` gets a stable id and a shared struc
 
 ```razor
 <div class="container my-5 page-section" id="threads">
-    <button class="section-toggle" @onclick="() => ToggleSection("threads")"
-            aria-expanded="@IsExpanded("threads")">
+    <button type="button" class="section-toggle" @onclick="() => ToggleSection("threads")"
+            aria-expanded="@AriaExpanded("threads")" aria-controls="threads-body">
         <span>🧵 Threads</span>
         <span class="section-chevron @(IsExpanded("threads") ? "open" : "")">▾</span>
     </button>
@@ -92,9 +92,14 @@ Started sections live in a `HashSet<string> _expandedSections`, initialised with
 .section-body {
     display: grid;
     grid-template-rows: 0fr;
-    transition: grid-template-rows .25s ease;
+    visibility: hidden;
+    transition: grid-template-rows .25s ease, visibility 0s linear .25s;
 }
-.section-body.open { grid-template-rows: 1fr; }
+.section-body.open {
+    grid-template-rows: 1fr;
+    visibility: visible;
+    transition: grid-template-rows .25s ease, visibility 0s;
+}
 .section-body-inner { overflow: hidden; min-height: 0; }
 ```
 

@@ -88,10 +88,13 @@ Append these rules after the `.donate-btn` rule (before `</style>`):
 .section-body {
     display: grid;
     grid-template-rows: 0fr;
-    transition: grid-template-rows .25s ease;
+    visibility: hidden;
+    transition: grid-template-rows .25s ease, visibility 0s linear .25s;
 }
 .section-body.open {
     grid-template-rows: 1fr;
+    visibility: visible;
+    transition: grid-template-rows .25s ease, visibility 0s;
 }
 .section-body-inner {
     min-height: 0;
@@ -114,6 +117,8 @@ private static readonly HashSet<string> ValidSectionIds = new()
 private readonly HashSet<string> _expandedSections = new() { "youtube" };
 
 private bool IsExpanded(string sectionId) => _expandedSections.Contains(sectionId);
+
+private string AriaExpanded(string sectionId) => IsExpanded(sectionId) ? "true" : "false";
 
 private async Task ToggleSection(string sectionId)
 {
@@ -166,7 +171,7 @@ Replace the current YouTube header and grid opening/closing with the structure b
 ```razor
 <h2 class="tw:text-2xl tw:!font-bold tw:!text-white tw:!mb-6 d-flex align-items-center">
     <button type="button" class="section-toggle" @onclick='() => ToggleSection("youtube")'
-            aria-expanded="@IsExpanded("youtube")" aria-controls="youtube-body">
+            aria-expanded="@AriaExpanded("youtube")" aria-controls="youtube-body">
         <span>▶️ YouTube</span>
         <span class="section-chevron @(IsExpanded("youtube") ? "open" : "")" aria-hidden="true">▾</span>
     </button>
