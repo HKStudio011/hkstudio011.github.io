@@ -1,7 +1,7 @@
 # Home Redesign — "Neon Deck" + Data-Driven Channels
 
 Date: 2026-12-23
-Status: Proposed (awaiting approval)
+Status: Approved (2026-12-23)
 Size: Small change (one page, no new services or routes)
 
 ## Intent
