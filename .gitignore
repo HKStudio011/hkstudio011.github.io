@@ -285,6 +285,10 @@ FakesAssemblies/
 .ntvs_analysis.dat
 node_modules/
 
+# Superpowers brainstorm/mockup session dirs
+.superpowers/
+
+
 # Visual Studio 6 build log
 *.plg
 
