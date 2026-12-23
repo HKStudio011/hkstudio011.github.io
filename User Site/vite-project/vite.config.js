@@ -13,7 +13,8 @@ export default defineConfig({
     },
     rollupOptions: {
       output: {
-        assetFileNames: 'assets/style.css'
+        assetFileNames: (assetInfo) =>
+          assetInfo.name.endsWith('.css') ? 'assets/style.css' : 'assets/[name]-[hash][extname]'
       }
     }
   },

@@ -1,0 +1,184 @@
+/* Neon Deck — visual layer for the home page.
+   Spec: docs/superpowers/specs/2026-12-23-home-redesign-neon-deck-design.md
+   Accent colors arrive per-element as inline --nd-acc / --nd-on from the markup. */
+
+:root {
+  --nd-base: #07070f;
+  --nd-card: rgba(13, 13, 22, .72);
+  --nd-border: rgba(255, 255, 255, .1);
+  --nd-text: #f2f2f8;
+  --nd-muted: #a8a8bc;
+  --nd-radius: 16px;
+}
+
+body {
+  background: var(--nd-base);
+  color: var(--nd-text);
+  font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+}
+
+#gradient {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+/* ---- layout ---- */
+.nd-page { position: relative; min-height: 100vh; }
+.nd-wrap { position: relative; z-index: 1; max-width: 1060px; margin: 0 auto; padding: 0 20px 140px; }
+
+/* ---- hero ---- */
+.nd-hero { text-align: center; padding: 72px 0 44px; }
+.nd-hero-title {
+  font-family: 'Baloo 2', cursive;
+  font-weight: 800;
+  font-size: clamp(3rem, 9vw, 6rem);
+  line-height: 1.02;
+  margin: 0;
+  background: linear-gradient(92deg, #FF5772 10%, #8B6AE6 45%, #4CB4BB 80%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.nd-hero-sub { margin: 10px 0 0; color: var(--nd-muted); font-weight: 300; }
+
+/* ---- sections ---- */
+.nd-section { margin: 0 0 14px; border-radius: 18px; background: rgba(255, 255, 255, .035); border: 1px solid var(--nd-border); }
+.nd-section-title { font-family: 'Baloo 2', cursive; font-weight: 700; font-size: 1.25rem; }
+.nd-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 14px; padding: 4px 16px 18px; }
+
+/* ---- cards ---- */
+.nd-card {
+  display: block;
+  text-decoration: none;
+  padding: 18px;
+  border-radius: var(--nd-radius);
+  background: var(--nd-card);
+  border: 1px solid var(--nd-border);
+  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+.nd-card:hover,
+.nd-card:focus-visible {
+  transform: translateY(-3px);
+  border-color: var(--nd-acc);
+  box-shadow: 0 6px 28px -6px color-mix(in srgb, var(--nd-acc) 55%, transparent);
+}
+.nd-card:focus-visible { outline: 2px solid var(--nd-acc); outline-offset: 2px; }
+.nd-card-badge {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: var(--nd-acc);
+  color: var(--nd-on);
+  font-weight: 700;
+}
+.nd-card-name { font-family: 'Baloo 2', cursive; font-weight: 700; font-size: 1.02rem; }
+.nd-card-tag { margin: 10px 0 14px; color: var(--nd-muted); font-size: .88rem; font-weight: 300; line-height: 1.5; }
+.nd-card-cta {
+  display: inline-block;
+  font-weight: 600;
+  font-size: .85rem;
+  color: var(--nd-on);
+  background: var(--nd-acc);
+  border-radius: 999px;
+  padding: 7px 16px;
+}
+.nd-new {
+  font: 800 9px/1 'Be Vietnam Pro';
+  letter-spacing: .08em;
+  color: #0a0a12;
+  background: #FFC600;
+  border-radius: 999px;
+  padding: 4px 7px;
+}
+
+/* ---- collapse behaviour (ported from Home.razor, dark) ---- */
+.section-toggle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 16px 20px;
+  background: transparent;
+  border: 0;
+  border-radius: 18px;
+  color: var(--nd-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.section-toggle:hover { background: rgba(255, 255, 255, .04); }
+.section-toggle:focus-visible {
+  outline: 2px solid #7c3aed;
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+.section-chevron {
+  display: inline-block;
+  font-size: 1.25rem;
+  transition: transform .2s ease;
+  color: var(--nd-muted);
+}
+.section-chevron.open { transform: rotate(180deg); }
+.section-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows .25s ease, visibility 0s linear .25s;
+}
+.section-body.open {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition: grid-template-rows .25s ease, visibility 0s;
+}
+.section-body-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* ---- donate (ported from .donate-btn) ---- */
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  14% { transform: scale(1.15); }
+  28% { transform: scale(1); }
+  42% { transform: scale(1.15); }
+  70% { transform: scale(1); }
+}
+.nd-donate {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: .75rem;
+  padding: 12px 22px;
+  border-radius: 999px;
+  font-family: 'Baloo 2', cursive;
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: #fff;
+  text-decoration: none;
+  background: linear-gradient(135deg, #29b9f3 0%, #7C3AED 100%);
+  box-shadow: 0 0 20px rgba(41, 185, 243, .4);
+  animation: heartbeat 2s ease-in-out infinite;
+}
+.nd-donate:hover {
+  transform: translateY(-4px) scale(1.05);
+  box-shadow: 0 0 40px rgba(41, 185, 243, .8), 0 0 80px rgba(124, 58, 237, .6);
+  filter: brightness(1.2);
+  animation: heartbeat .6s ease-in-out infinite;
+}
+
+/* ---- motion ---- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,5 +1,17 @@
 @config "../tailwind.config.js";
-@import 'bootstrap/dist/css/bootstrap.min.css';
+/* latin + vietnamese subsets only; weights limited to those neon-deck.css uses */
+@import "@fontsource/baloo-2/latin-700.css";
+@import "@fontsource/baloo-2/vietnamese-700.css";
+@import "@fontsource/baloo-2/latin-800.css";
+@import "@fontsource/baloo-2/vietnamese-800.css";
+@import "@fontsource/be-vietnam-pro/latin-300.css";
+@import "@fontsource/be-vietnam-pro/vietnamese-300.css";
+@import "@fontsource/be-vietnam-pro/latin-400.css";
+@import "@fontsource/be-vietnam-pro/vietnamese-400.css";
+@import "@fontsource/be-vietnam-pro/latin-600.css";
+@import "@fontsource/be-vietnam-pro/vietnamese-600.css";
+@import "@fontsource/be-vietnam-pro/latin-700.css";
+@import "@fontsource/be-vietnam-pro/vietnamese-700.css";
 @import "tailwindcss" prefix(tw);
-/* dung tw: khi gọi class của tailwind */
 @import "./custom-scroll.css";
+@import "./neon-deck.css";
