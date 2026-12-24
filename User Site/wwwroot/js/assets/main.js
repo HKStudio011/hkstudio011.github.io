@@ -20228,26 +20228,30 @@ const a0 = {
       enabled: !0
     }
   ],
-  speed: 4,
+  speed: 2,
   horizontalPressure: 3,
   verticalPressure: 4,
   waveFrequencyX: 3,
   waveFrequencyY: 3,
   waveAmplitude: 8,
-  shadows: 1,
-  highlights: 5,
-  colorBrightness: 1,
-  colorSaturation: 7,
+  shadows: 0,
+  highlights: 3,
+  colorBrightness: 0.8,
+  colorSaturation: 5,
   wireframe: !1,
   colorBlending: 8,
-  backgroundColor: "#003FFF",
+  backgroundColor: "#07070f",
   backgroundAlpha: 1,
   grainScale: 3,
-  grainIntensity: 0.3,
+  grainIntensity: 0.2,
   grainSpeed: 1,
   resolution: 1
 };
 function c0() {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    document.documentElement.classList.add("nd-static-bg");
+    return;
+  }
   const i = document.getElementById("gradient");
   if (i instanceof HTMLCanvasElement) {
     const e = new e0({
