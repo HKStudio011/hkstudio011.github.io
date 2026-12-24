@@ -48,9 +48,10 @@
                     </div>
                 </div>
             </div>
-        }
 
-        <!-- Nhóm GitHub -->
+            @if (section.Id == "threads")
+            {
+        <!-- Nhóm GitHub: rendered between Threads and Email (plan global constraint; final review Important #1) -->
         <div class="nd-section" style="--nd-acc: #d7dde4; --nd-on: #07070f">
             <h2 class="tw:m-0">
                 <button type="button" class="section-toggle" @onclick='() => ToggleSection("github")'
@@ -158,6 +159,8 @@
                 </div>
             </div>
         </div>
+            }
+        }
 
         <footer class="nd-footer">
             <a href="mailto:hkstudioentertainment@gmail.com">hkstudioentertainment@gmail.com</a>
