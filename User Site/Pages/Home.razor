@@ -2,798 +2,175 @@
 @inject IJSRuntime JS
 @page "/"
 
-<PageTitle>Home</PageTitle>
+<PageTitle>HK Studio</PageTitle>
 
-<div class="tw:relative tw:w-screen tw:h-screen tw:overflow-hidden tw:overflow-y-hidden tw:overflow-x-hidden">
-    <canvas id="gradient" class="tw:absolute tw:inset-0 tw:w-full tw:h-full tw:z-0"></canvas>
-    <div class="tw:absolute tw:inset-0 tw:z-1 tw:w-full tw:h-full tw:flex tw:flex-col">
-        <div class="tw:text-center tw:space-y-6 ">
-            <div>
-                <span class="tw:text-4xl tw:md:text-6xl tw:font-extrabold tw:tracking-tight">
-                    <span
-                        class="
-                   tw:text-transparent tw:bg-clip-text tw:bg-gradient-to-r tw:from-pink-500 tw:via-purple-500 tw:to-indigo-500">
-                        HK Studio
-                    </span>
-                    ✨
-                </span>
+<div class="nd-page">
+    <canvas id="gradient" aria-hidden="true"></canvas>
+    <div class="nd-wrap">
+        <header class="nd-hero">
+            <h1 class="nd-hero-title">HK Studio ✨</h1>
+            <p class="nd-hero-sub">Mạng xã hội &amp; dự án của tôi</p>
+        </header>
 
-            </div>
-
-            <div class="tw:mx-auto tw:w-64 tw:h-2 tw:bg-slate-700 tw:rounded-full tw:overflow-hidden">
-                <div class="tw:h-full tw:bg-emerald-500 tw:animate-pulse"></div>
-            </div>
-        </div>
-        <div class="tw:m-6 tw:relative tw:flex-1">
-            <div class="tw:bg-black tw:rounded-[2vw] tw:opacity-30 tw:absolute tw:inset-0 tw:z-0">
-            </div>
-            <div class="tw:absolute tw:inset-0 tw:z-1 tw:w-full tw:h-full tw:p-6 tw:flex tw:flex-col">
-                <h1 class="tw:text-3xl tw:!text-white tw:!font-bold tw:!mb-6 tw:!text-center" >🌐 Mạng xã hội & dự án</h1>
-
-
-                <div class="custom-scroll tw:flex-1 tw:overflow-x-hidden tw:overflow-y-auto">
-                    <!-- Nhóm YouTube -->
-                    <div class="container my-5">
-                        <!-- Tiêu đề -->
-                        <h2 class="tw:text-2xl tw:!font-bold tw:!text-white tw:!mb-6 d-flex align-items-center">
-                            <button type="button" class="section-toggle" @onclick='() => ToggleSection("youtube")'
-                                    aria-expanded="@AriaExpanded("youtube")" aria-controls="youtube-body">
-                                <span>▶️ YouTube</span>
-                                <span class="section-chevron @(IsExpanded("youtube") ? "open" : "")" aria-hidden="true">▾</span>
-                            </button>
-                        </h2>
-
-                        <!-- Grid -->
-                        <div class="section-body @(IsExpanded("youtube") ? "open" : "")" id="youtube-body">
-                            <div class="section-body-inner">
-                                <div class="row g-4">
-                            <!-- Card 1 -->
-                            <div class="col-12 col-md-6 col-lg-4">
-                                <div
-                                    class="card tw:rounded-xl tw:shadow-md tw:hover:shadow-2xl tw:transition tw:duration-300 tw:bg-white tw:border-0 tw:hover:-translate-y-1">
-                                    <div class="card-body">
-                                        <h3 class="card-title tw:font-bold tw:text-lg tw:mb-2">💻 HK Studio</h3>
-                                        <p class="card-text tw:text-sm tw:text-gray-600">
-                                            Thứ bạn cần, tôi không có. Thứ tôi có, bạn không cần
-                                        </p>
-                                        <a href="https://www.youtube.com/@@hkstudio011" target="_blank" rel="noopener noreferrer"
-                                            class="btn btn-sm btn-outline-danger tw:mt-3 tw:hover:bg-red-600 tw:hover:text-white">
-                                            ▶️ Xem ngay
-                                        </a>
+        @foreach (var section in Sections)
+        {
+            <div class="nd-section" style="--nd-acc: @section.Accent; --nd-on: @section.OnAccent">
+                <h2 class="tw:m-0">
+                    <button type="button" class="section-toggle" @onclick='() => ToggleSection(section.Id)'
+                            aria-expanded="@AriaExpanded(section.Id)" aria-controls="@($"{section.Id}-body")">
+                        <span class="nd-card-badge" aria-hidden="true">@section.Glyph</span>
+                        <span class="nd-section-title">@section.Label</span>
+                        <span class="nd-count">@section.Channels.Count</span>
+                        <span class="section-chevron @(IsExpanded(section.Id) ? "open" : "")" aria-hidden="true">▾</span>
+                    </button>
+                </h2>
+                <div class="section-body @(IsExpanded(section.Id) ? "open" : "")" id="@($"{section.Id}-body")">
+                    <div class="section-body-inner">
+                        <div class="nd-grid">
+                            @foreach (var ch in section.Channels)
+                            {
+                                <a class="nd-card" href="@ch.Url"
+                                   target="@(ch.Url.StartsWith("mailto:") ? null : "_blank")"
+                                   rel="@(ch.Url.StartsWith("mailto:") ? null : "noopener noreferrer")">
+                                    <div class="tw:flex tw:items-center tw:gap-3">
+                                        <span class="nd-card-badge" aria-hidden="true">@section.Glyph</span>
+                                        <span class="nd-card-name">@ch.Name</span>
+                                        @if (ch.IsNew)
+                                        {
+                                            <span class="nd-new">MỚI</span>
+                                        }
                                     </div>
-                                </div>
-                            </div>
-
-                            <!-- Card 2 -->
-                            <div class="col-12 col-md-6 col-lg-4">
-                                <div
-                                    class="card tw:rounded-xl tw:shadow-md tw:hover:shadow-2xl tw:transition tw:duration-300 tw:bg-white tw:border-0 tw:hover:-translate-y-1">
-                                    <div class="card-body">
-                                        <h3 class="card-title tw:font-bold tw:text-lg tw:mb-2">🎵 [HK] Không Biết Làm Nhạc</h3>
-                                        <p class="card-text tw:text-sm tw:text-gray-600">
-                                            Không có gì hay ho để xem đâu
-                                        </p>
-                                        <a href="https://www.youtube.com/@@hkkhongbietlamnhac" target="_blank" rel="noopener noreferrer"
-                                            class="btn btn-sm btn-outline-danger tw:mt-3 tw:hover:bg-red-600 tw:hover:text-white">
-                                            ▶️ Xem ngay
-                                        </a>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Card 3 -->
-                            <div class="col-12 col-md-6 col-lg-4">
-                                <div
-                                    class="card tw:rounded-xl tw:shadow-md tw:hover:shadow-2xl tw:transition tw:duration-300 tw:bg-white tw:border-0 tw:hover:-translate-y-1">
-                                    <div class="card-body">
-                                        <h3 class="card-title tw:font-bold tw:text-lg tw:mb-2">🎬 [HK] Không Animation Lắm Đâu
-                                        </h3>
-                                        <p class="card-text tw:text-sm tw:text-gray-600">
-                                            Animation là gì? Có ăn được không?
-                                        </p>
-                                        <a href="https://www.youtube.com/@@hkkhonganimationlamdau" target="_blank" rel="noopener noreferrer"
-                                            class="btn btn-sm btn-outline-danger tw:mt-3 tw:hover:bg-red-600 tw:hover:text-white">
-                                            ▶️ Xem ngay
-                                        </a>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Card 4 -->
-                            <div class="col-12 col-md-6 col-lg-4">
-                                <div
-                                    class="card tw:rounded-xl tw:shadow-md tw:hover:shadow-2xl tw:transition tw:duration-300 tw:bg-white tw:border-0 tw:hover:-translate-y-1">
-                                    <div class="card-body">
-                                        <h3 class="card-title tw:font-bold tw:text-lg tw:mb-2">🎙️ [HK] Mì Gói Cuối Tháng
-                                        </h3>
-                                        <p class="card-text tw:text-sm tw:text-gray-600">
-                                            Lại mì à?! Ngán lắm rồi!
-                                        </p>
-                                        <a href="https://www.youtube.com/@@hkmigoicuoithang" target="_blank" rel="noopener noreferrer"
-                                            class="btn btn-sm btn-outline-danger tw:mt-3 tw:hover:bg-red-600 tw:hover:text-white">
-                                            ▶️ Xem ngay
-                                        </a>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Card 5 -->
-                            <div class="col-12 col-md-6 col-lg-4">
-                                <div
-                                    class="card tw:rounded-xl tw:shadow-md tw:hover:shadow-2xl tw:transition tw:duration-300 tw:bg-white tw:border-0 tw:hover:-translate-y-1">
-                                    <div class="card-body">
-                                        <h3 class="card-title tw:font-bold tw:text-lg tw:mb-2">🎮 [HK] Gà Gamer</h3>
-                                        <p class="card-text tw:text-sm tw:text-gray-600">
-                                            Kỹ năng có hạn, tự tin có thừa. Chơi mãi vẫn gà.
-                                        </p>
-                                        <a href="https://www.youtube.com/@@hkgagamer" target="_blank" rel="noopener noreferrer"
-                                            class="btn btn-sm btn-outline-danger tw:mt-3 tw:hover:bg-red-600 tw:hover:text-white">
-                                            ▶️ Xem ngay
-                                        </a>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- Nhóm TikTok -->
-                    <div class="container my-5">
-                        <!-- Tiêu đề -->
-                        <h2 class="tw:text-2xl tw:!font-bold tw:!text-white tw:!mb-6 d-flex align-items-center">
-                            <button type="button" class="section-toggle" @onclick='() => ToggleSection("tiktok")'
-                                    aria-expanded="@AriaExpanded("tiktok")" aria-controls="tiktok-body">
-                                <span>🎵 TikTok</span>
-                                <span class="section-chevron @(IsExpanded("tiktok") ? "open" : "")" aria-hidden="true">▾</span>
-                            </button>
-                        </h2>
-
-                        <!-- Grid -->
-                        <div class="section-body @(IsExpanded("tiktok") ? "open" : "")" id="tiktok-body">
-                            <div class="section-body-inner">
-                                <div class="row g-4">
-                            <!-- Card 1 -->
-                            <div class="col-12 col-md-6 col-lg-4">
-                                <div
-                                    class="card tw:rounded-xl tw:shadow-md tw:hover:shadow-2xl tw:transition tw:duration-300 tw:bg-white tw:border-0 tw:hover:-translate-y-1">
-                                    <div class="card-body">
-                                        <h3 class="card-title tw:font-bold tw:text-lg tw:mb-2">💻 HK Studio</h3>
-                                        <p class="card-text tw:text-sm tw:text-gray-600">
-                                            Thứ bạn cần, tôi không có. Thứ tôi có, bạn không cần
-                                        </p>
-                                        <a href="https://www.tiktok.com/@@hkstudio011" target="_blank" rel="noopener noreferrer"
-                                            class="btn btn-sm btn-outline-primary tw:mt-3 tw:hover:bg-blue-600 tw:hover:text-white">
-                                            🎵 Xem ngay
-                                        </a>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Card 2 -->
-                            <div class="col-12 col-md-6 col-lg-4">
-                                <div
-                                    class="card tw:rounded-xl tw:shadow-md tw:hover:shadow-2xl tw:transition tw:duration-300 tw:bg-white tw:border-0 tw:hover:-translate-y-1">
-                                    <div class="card-body">
-                                        <h3 class="card-title tw:font-bold tw:text-lg tw:mb-2">🎵 [HK] Không Biết Làm Nhạc</h3>
-                                        <p class="card-text tw:text-sm tw:text-gray-600">
-                                            Không có gì hay ho để xem đâu
-                                        </p>
-                                        <a href="https://www.tiktok.com/@@hkkhongbietlamnhac" target="_blank" rel="noopener noreferrer"
-                                            class="btn btn-sm btn-outline-primary tw:mt-3 tw:hover:bg-blue-600 tw:hover:text-white">
-                                            🎵 Xem ngay
-                                        </a>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Card 3 -->
-                            <div class="col-12 col-md-6 col-lg-4">
-                                <div
-                                    class="card tw:rounded-xl tw:shadow-md tw:hover:shadow-2xl tw:transition tw:duration-300 tw:bg-white tw:border-0 tw:hover:-translate-y-1">
-                                    <div class="card-body">
-                                        <h3 class="card-title tw:font-bold tw:text-lg tw:mb-2">🎬 [HK] Không Animation Lắm Đâu
-                                        </h3>
-                                        <p class="card-text tw:text-sm tw:text-gray-600">
-                                            Animation là gì? Có ăn được không?
-                                        </p>
-                                        <a href="https://www.tiktok.com/@@hkkhonganimationlamdau" target="_blank" rel="noopener noreferrer"
-                                            class="btn btn-sm btn-outline-primary tw:mt-3 tw:hover:bg-blue-600 tw:hover:text-white">
-                                            🎵 Xem ngay
-                                        </a>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Card 4 -->
-                            <div class="col-12 col-md-6 col-lg-4">
-                                <div
-                                    class="card tw:rounded-xl tw:shadow-md tw:hover:shadow-2xl tw:transition tw:duration-300 tw:bg-white tw:border-0 tw:hover:-translate-y-1">
-                                    <div class="card-body">
-                                        <h3 class="card-title tw:font-bold tw:text-lg tw:mb-2">🎙️ [HK] Mì Gói Cuối Tháng
-                                        </h3>
-                                        <p class="card-text tw:text-sm tw:text-gray-600">
-                                            Lại mì à?! Ngán lắm rồi!
-                                        </p>
-                                        <a href="https://www.tiktok.com/@@hkmigoicuoithang" target="_blank" rel="noopener noreferrer"
-                                            class="btn btn-sm btn-outline-primary tw:mt-3 tw:hover:bg-blue-600 tw:hover:text-white">
-                                            🎵 Xem ngay
-                                        </a>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Card 5 -->
-                            <div class="col-12 col-md-6 col-lg-4">
-                                <div
-                                    class="card tw:rounded-xl tw:shadow-md tw:hover:shadow-2xl tw:transition tw:duration-300 tw:bg-white tw:border-0 tw:hover:-translate-y-1">
-                                    <div class="card-body">
-                                        <h3 class="card-title tw:font-bold tw:text-lg tw:mb-2">🎮 [HK] Gà Gamer</h3>
-                                        <p class="card-text tw:text-sm tw:text-gray-600">
-                                            Kỹ năng có hạn, tự tin có thừa. Chơi mãi vẫn gà.
-                                        </p>
-                                        <a href="https://www.tiktok.com/@@hkgagamer" target="_blank" rel="noopener noreferrer"
-                                            class="btn btn-sm btn-outline-primary tw:mt-3 tw:hover:bg-blue-600 tw:hover:text-white">
-                                            🎵 Xem ngay
-                                        </a>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- Nhóm Facebook -->
-                    <div class="container my-5">
-                        <!-- Tiêu đề -->
-                        <h2 class="tw:text-2xl tw:!font-bold tw:!text-white tw:!mb-6 d-flex align-items-center">
-                            <button type="button" class="section-toggle" @onclick='() => ToggleSection("facebook")'
-                                    aria-expanded="@AriaExpanded("facebook")" aria-controls="facebook-body">
-                                <span>👍 Facebook</span>
-                                <span class="section-chevron @(IsExpanded("facebook") ? "open" : "")" aria-hidden="true">▾</span>
-                            </button>
-                        </h2>
-
-                        <!-- Grid -->
-                        <div class="section-body @(IsExpanded("facebook") ? "open" : "")" id="facebook-body">
-                            <div class="section-body-inner">
-                                <div class="row g-4">
-                            <!-- Card 1 -->
-                            <div class="col-12 col-md-6 col-lg-4">
-                                <div
-                                    class="card tw:rounded-xl tw:shadow-md tw:hover:shadow-2xl tw:transition tw:duration-300 tw:bg-white tw:border-0 tw:hover:-translate-y-1">
-                                    <div class="card-body">
-                                        <h3 class="card-title tw:font-bold tw:text-lg tw:mb-2">💻 HK Studio</h3>
-                                        <p class="card-text tw:text-sm tw:text-gray-600">
-                                            Thứ bạn cần, tôi không có. Thứ tôi có, bạn không cần
-                                        </p>
-                                        <a href="https://www.facebook.com/profile.php?id=61582073654766" target="_blank" rel="noopener noreferrer"
-                                            class="btn btn-sm btn-outline-success tw:mt-3 tw:hover:bg-blue-600 tw:hover:text-white">
-                                            👍 Xem ngay
-                                        </a>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Card 2 -->
-                            <div class="col-12 col-md-6 col-lg-4">
-                                <div
-                                    class="card tw:rounded-xl tw:shadow-md tw:hover:shadow-2xl tw:transition tw:duration-300 tw:bg-white tw:border-0 tw:hover:-translate-y-1">
-                                    <div class="card-body">
-                                        <h3 class="card-title tw:font-bold tw:text-lg tw:mb-2">🎵 [HK] Không Biết Làm Nhạc</h3>
-                                        <p class="card-text tw:text-sm tw:text-gray-600">
-                                            Không có gì hay ho để xem đâu
-                                        </p>
-                                        <a href="https://www.facebook.com/profile.php?id=61592108753348" target="_blank" rel="noopener noreferrer"
-                                            class="btn btn-sm btn-outline-success tw:mt-3 tw:hover:bg-blue-600 tw:hover:text-white">
-                                            👍 Xem ngay
-                                        </a>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Card 3 -->
-                            <div class="col-12 col-md-6 col-lg-4">
-                                <div
-                                    class="card tw:rounded-xl tw:shadow-md tw:hover:shadow-2xl tw:transition tw:duration-300 tw:bg-white tw:border-0 tw:hover:-translate-y-1">
-                                    <div class="card-body">
-                                        <h3 class="card-title tw:font-bold tw:text-lg tw:mb-2">🎬 [HK] Không Animation Lắm Đâu
-                                        </h3>
-                                        <p class="card-text tw:text-sm tw:text-gray-600">
-                                            Animation là gì? Có ăn được không?
-                                        </p>
-                                        <a href="https://www.facebook.com/profile.php?id=61591578946070" target="_blank" rel="noopener noreferrer"
-                                            class="btn btn-sm btn-outline-success tw:mt-3 tw:hover:bg-blue-600 tw:hover:text-white">
-                                            👍 Xem ngay
-                                        </a>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Card 4 -->
-                            <div class="col-12 col-md-6 col-lg-4">
-                                <div
-                                    class="card tw:rounded-xl tw:shadow-md tw:hover:shadow-2xl tw:transition tw:duration-300 tw:bg-white tw:border-0 tw:hover:-translate-y-1">
-                                    <div class="card-body">
-                                        <h3 class="card-title tw:font-bold tw:text-lg tw:mb-2">🎙️ [HK] Mì Gói Cuối Tháng
-                                        </h3>
-                                        <p class="card-text tw:text-sm tw:text-gray-600">
-                                            Lại mì à?! Ngán lắm rồi!
-                                        </p>
-                                        <a href="https://www.facebook.com/profile.php?id=61582660790647" target="_blank" rel="noopener noreferrer"
-                                            class="btn btn-sm btn-outline-success tw:mt-3 tw:hover:bg-blue-600 tw:hover:text-white">
-                                            👍 Xem ngay
-                                        </a>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Card 5 -->
-                            <div class="col-12 col-md-6 col-lg-4">
-                                <div
-                                    class="card tw:rounded-xl tw:shadow-md tw:hover:shadow-2xl tw:transition tw:duration-300 tw:bg-white tw:border-0 tw:hover:-translate-y-1">
-                                    <div class="card-body">
-                                        <h3 class="card-title tw:font-bold tw:text-lg tw:mb-2">🎮 [HK] Gà Gamer</h3>
-                                        <p class="card-text tw:text-sm tw:text-gray-600">
-                                            Kỹ năng có hạn, tự tin có thừa. Chơi mãi vẫn gà.
-                                        </p>
-                                        <a href="https://www.facebook.com/profile.php?id=61582186600305" target="_blank" rel="noopener noreferrer"
-                                            class="btn btn-sm btn-outline-success tw:mt-3 tw:hover:bg-blue-600 tw:hover:text-white">
-                                            👍 Xem ngay
-                                        </a>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- Nhóm Instagram -->
-                    <div class="container my-5">
-                        <!-- Tiêu đề -->
-                        <h2 class="tw:text-2xl tw:!font-bold tw:!text-white tw:!mb-6 d-flex align-items-center">
-                            <button type="button" class="section-toggle" @onclick='() => ToggleSection("instagram")'
-                                    aria-expanded="@AriaExpanded("instagram")" aria-controls="instagram-body">
-                                <span>📸 Instagram</span>
-                                <span class="section-chevron @(IsExpanded("instagram") ? "open" : "")" aria-hidden="true">▾</span>
-                            </button>
-                        </h2>
-
-                        <!-- Grid -->
-                        <div class="section-body @(IsExpanded("instagram") ? "open" : "")" id="instagram-body">
-                            <div class="section-body-inner">
-                                <div class="row g-4">
-                            <!-- Card 1 -->
-                            <div class="col-12 col-md-6 col-lg-4">
-                                <div
-                                    class="card tw:rounded-xl tw:shadow-md tw:hover:shadow-2xl tw:transition tw:duration-300 tw:bg-white tw:border-0 tw:hover:-translate-y-1">
-                                    <div class="card-body">
-                                        <h3 class="card-title tw:font-bold tw:text-lg tw:mb-2">💻 HK Studio</h3>
-                                        <p class="card-text tw:text-sm tw:text-gray-600">
-                                            Thứ bạn cần, tôi không có. Thứ tôi có, bạn không cần
-                                        </p>
-                                        <a href="https://www.instagram.com/hkstudio011" target="_blank" rel="noopener noreferrer"
-                                            class="btn btn-sm btn-outline-warning tw:mt-3 tw:hover:bg-yellow-600 tw:hover:!text-white">
-                                            📸 Xem ngay
-                                        </a>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Card 2 -->
-                            <div class="col-12 col-md-6 col-lg-4">
-                                <div
-                                    class="card tw:rounded-xl tw:shadow-md tw:hover:shadow-2xl tw:transition tw:duration-300 tw:bg-white tw:border-0 tw:hover:-translate-y-1">
-                                    <div class="card-body">
-                                        <h3 class="card-title tw:font-bold tw:text-lg tw:mb-2">🎵 [HK] Không Biết Làm Nhạc</h3>
-                                        <p class="card-text tw:text-sm tw:text-gray-600">
-                                            Không có gì hay ho để xem đâu
-                                        </p>
-                                        <a href="https://www.instagram.com/hkkhongbietlamnhac" target="_blank" rel="noopener noreferrer"
-                                            class="btn btn-sm btn-outline-warning tw:mt-3 tw:hover:bg-yellow-600 tw:hover:!text-white">
-                                            📸 Xem ngay
-                                        </a>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Card 3 -->
-                            <div class="col-12 col-md-6 col-lg-4">
-                                <div
-                                    class="card tw:rounded-xl tw:shadow-md tw:hover:shadow-2xl tw:transition tw:duration-300 tw:bg-white tw:border-0 tw:hover:-translate-y-1">
-                                    <div class="card-body">
-                                        <h3 class="card-title tw:font-bold tw:text-lg tw:mb-2">🎬 [HK] Không Animation Lắm Đâu
-                                        </h3>
-                                        <p class="card-text tw:text-sm tw:text-gray-600">
-                                            Animation là gì? Có ăn được không?
-                                        </p>
-                                        <a href="https://www.instagram.com/hkkhonganimationlamdau" target="_blank" rel="noopener noreferrer"
-                                            class="btn btn-sm btn-outline-warning tw:mt-3 tw:hover:bg-yellow-600 tw:hover:!text-white">
-                                            📸 Xem ngay
-                                        </a>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Card 4 -->
-                            <div class="col-12 col-md-6 col-lg-4">
-                                <div
-                                    class="card tw:rounded-xl tw:shadow-md tw:hover:shadow-2xl tw:transition tw:duration-300 tw:bg-white tw:border-0 tw:hover:-translate-y-1">
-                                    <div class="card-body">
-                                        <h3 class="card-title tw:font-bold tw:text-lg tw:mb-2">🎙️ [HK] Mì Gói Cuối Tháng
-                                        </h3>
-                                        <p class="card-text tw:text-sm tw:text-gray-600">
-                                            Lại mì à?! Ngán lắm rồi!
-                                        </p>
-                                        <a href="https://www.instagram.com/hkmigoicuoithang" target="_blank" rel="noopener noreferrer"
-                                            class="btn btn-sm btn-outline-warning tw:mt-3 tw:hover:bg-yellow-600 tw:hover:!text-white">
-                                            📸 Xem ngay
-                                        </a>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Card 5 -->
-                            <div class="col-12 col-md-6 col-lg-4">
-                                <div
-                                    class="card tw:rounded-xl tw:shadow-md tw:hover:shadow-2xl tw:transition tw:duration-300 tw:bg-white tw:border-0 tw:hover:-translate-y-1">
-                                    <div class="card-body">
-                                        <h3 class="card-title tw:font-bold tw:text-lg tw:mb-2">🎮 [HK] Gà Gamer</h3>
-                                        <p class="card-text tw:text-sm tw:text-gray-600">
-                                            Kỹ năng có hạn, tự tin có thừa. Chơi mãi vẫn gà.
-                                        </p>
-                                        <a href="https://www.instagram.com/hkgagamer" target="_blank" rel="noopener noreferrer"
-                                            class="btn btn-sm btn-outline-warning tw:mt-3 tw:hover:bg-yellow-600 tw:hover:!text-white">
-                                            📸 Xem ngay
-                                        </a>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- Nhóm Threads -->
-                    <div class="container my-5">
-                        <!-- Tiêu đề -->
-                        <h2 class="tw:text-2xl tw:!font-bold tw:!text-white tw:!mb-6 d-flex align-items-center">
-                            <button type="button" class="section-toggle" @onclick='() => ToggleSection("threads")'
-                                    aria-expanded="@AriaExpanded("threads")" aria-controls="threads-body">
-                                <span>🧵 Threads</span>
-                                <span class="section-chevron @(IsExpanded("threads") ? "open" : "")" aria-hidden="true">▾</span>
-                            </button>
-                        </h2>
-
-                        <!-- Grid -->
-                        <div class="section-body @(IsExpanded("threads") ? "open" : "")" id="threads-body">
-                            <div class="section-body-inner">
-                                <div class="row g-4">
-                                    <!-- Card 1 -->
-                                    <div class="col-12 col-md-6 col-lg-4">
-                                        <div
-                                            class="card tw:rounded-xl tw:shadow-md tw:hover:shadow-2xl tw:transition tw:duration-300 tw:bg-white tw:border-0 tw:hover:-translate-y-1">
-                                            <div class="card-body">
-                                                <h3 class="card-title tw:font-bold tw:text-lg tw:mb-2">💻 HK Studio</h3>
-                                                <p class="card-text tw:text-sm tw:text-gray-600">
-                                                    Thứ bạn cần, tôi không có. Thứ tôi có, bạn không cần
-                                                </p>
-                                                <a href="https://www.threads.com/@@hkstudio011" target="_blank" rel="noopener noreferrer"
-                                                    class="btn btn-sm btn-outline-dark tw:mt-3 tw:hover:bg-gray-800 tw:hover:text-white">
-                                                    🧵 Xem ngay
-                                                </a>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <!-- Card 2 -->
-                                    <div class="col-12 col-md-6 col-lg-4">
-                                        <div
-                                            class="card tw:rounded-xl tw:shadow-md tw:hover:shadow-2xl tw:transition tw:duration-300 tw:bg-white tw:border-0 tw:hover:-translate-y-1">
-                                            <div class="card-body">
-                                                <h3 class="card-title tw:font-bold tw:text-lg tw:mb-2">🎵 [HK] Không Biết Làm Nhạc</h3>
-                                                <p class="card-text tw:text-sm tw:text-gray-600">
-                                                    Không có gì hay ho để xem đâu
-                                                </p>
-                                                <a href="https://www.threads.com/@@hkkhongbietlamnhac" target="_blank" rel="noopener noreferrer"
-                                                    class="btn btn-sm btn-outline-dark tw:mt-3 tw:hover:bg-gray-800 tw:hover:text-white">
-                                                    🧵 Xem ngay
-                                                </a>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <!-- Card 3 -->
-                                    <div class="col-12 col-md-6 col-lg-4">
-                                        <div
-                                            class="card tw:rounded-xl tw:shadow-md tw:hover:shadow-2xl tw:transition tw:duration-300 tw:bg-white tw:border-0 tw:hover:-translate-y-1">
-                                            <div class="card-body">
-                                                <h3 class="card-title tw:font-bold tw:text-lg tw:mb-2">🎬 [HK] Không Animation Lắm Đâu
-                                                </h3>
-                                                <p class="card-text tw:text-sm tw:text-gray-600">
-                                                    Animation là gì? Có ăn được không?
-                                                </p>
-                                                <a href="https://www.threads.com/@@hktkhonganimationlamdau" target="_blank" rel="noopener noreferrer"
-                                                    class="btn btn-sm btn-outline-dark tw:mt-3 tw:hover:bg-gray-800 tw:hover:text-white">
-                                                    🧵 Xem ngay
-                                                </a>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <!-- Card 4 -->
-                                    <div class="col-12 col-md-6 col-lg-4">
-                                        <div
-                                            class="card tw:rounded-xl tw:shadow-md tw:hover:shadow-2xl tw:transition tw:duration-300 tw:bg-white tw:border-0 tw:hover:-translate-y-1">
-                                            <div class="card-body">
-                                                <h3 class="card-title tw:font-bold tw:text-lg tw:mb-2">🎙️ [HK] Mì Gói Cuối Tháng
-                                                </h3>
-                                                <p class="card-text tw:text-sm tw:text-gray-600">
-                                                    Lại mì à?! Ngán lắm rồi!
-                                                </p>
-                                                <a href="https://www.threads.com/@@hkmigoicuoithang" target="_blank" rel="noopener noreferrer"
-                                                    class="btn btn-sm btn-outline-dark tw:mt-3 tw:hover:bg-gray-800 tw:hover:text-white">
-                                                    🧵 Xem ngay
-                                                </a>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <!-- Card 5 -->
-                                    <div class="col-12 col-md-6 col-lg-4">
-                                        <div
-                                            class="card tw:rounded-xl tw:shadow-md tw:hover:shadow-2xl tw:transition tw:duration-300 tw:bg-white tw:border-0 tw:hover:-translate-y-1">
-                                            <div class="card-body">
-                                                <h3 class="card-title tw:font-bold tw:text-lg tw:mb-2">🎮 [HK] Gà Gamer</h3>
-                                                <p class="card-text tw:text-sm tw:text-gray-600">
-                                                    Kỹ năng có hạn, tự tin có thừa. Chơi mãi vẫn gà.
-                                                </p>
-                                                <a href="https://www.threads.com/@@hkgagamer" target="_blank" rel="noopener noreferrer"
-                                                    class="btn btn-sm btn-outline-dark tw:mt-3 tw:hover:bg-gray-800 tw:hover:text-white">
-                                                    🧵 Xem ngay
-                                                </a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- Nhóm GitHub -->
-                    <div class="container my-5">
-                        <h2 class="tw:text-2xl tw:!font-bold tw:!text-white tw:!mb-6 d-flex align-items-center">
-                            <button type="button" class="section-toggle" @onclick='() => ToggleSection("github")'
-                                    aria-expanded="@AriaExpanded("github")" aria-controls="github-body">
-                                <span>💻 GitHub</span>
-                                <span class="section-chevron @(IsExpanded("github") ? "open" : "")" aria-hidden="true">▾</span>
-                            </button>
-                        </h2>
-
-                        <div class="section-body @(IsExpanded("github") ? "open" : "")" id="github-body">
-                            <div class="section-body-inner">
-                        <!-- Static org card -->
-                        <div class="row g-4 mb-4">
-                            <div class="col-12 col-md-6 col-lg-4">
-                                <div
-                                    class="card tw:rounded-xl tw:shadow-md tw:hover:shadow-2xl tw:transition tw:duration-300 tw:bg-white tw:border-0 tw:hover:-translate-y-1">
-                                    <div class="card-body">
-                                        <h3 class="card-title tw:font-bold tw:text-lg tw:mb-2">
-                                            🐙 HK Studio
-                                        </h3>
-                                        <p class="card-text tw:text-sm tw:text-gray-600">
-                                            Tổng hợp Repo của tôi
-                                        </p>
-                                        <a href="https://github.com/HKStudio011" target="_blank" rel="noopener noreferrer"
-                                            class="btn btn-sm btn-outline-dark tw:mt-3 tw:flex tw:items-center tw:gap-2 tw:hover:bg-gray-800 tw:hover:text-white">
-                                            <span>🔗</span> <span>Xem trên GitHub</span>
-                                        </a>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        @if (_gitHubError)
-                        {
-                            <div class="alert alert-warning text-center">
-                                <div class="fw-bold mb-1">Không thể tải danh sách repo</div>
-                                @if (_errorCode > 0)
-                                {
-                                    <div class="small">Máy chủ trả về lỗi (<span class="fw-bold">@_errorCode</span>). Thử lại sau.</div>
-                                }
-                                @if (_errorCode == 403)
-                                {
-                                    <div class="small text-muted">GitHub API giới hạn 60 request/giờ. Vui lòng thử lại sau.</div>
-                                }
-                                <a href="https://github.com/HKStudio011" target="_blank" rel="noopener noreferrer"
-                                   class="btn btn-sm btn-outline-dark mt-2">
-                                   🔗 Xem trực tiếp trên GitHub
+                                    <p class="nd-card-tag">@ch.Tagline</p>
+                                    <span class="nd-card-cta">Xem ngay</span>
                                 </a>
-                            </div>
-                        }
-                        else
-                        {
-                            <!-- Sort controls -->
-                            <div class="d-flex gap-2 mb-4 flex-wrap">
-                                <button class='btn btn-sm @(_sortBy == "updated" ? "btn-light" : "btn-outline-light")'
-                                        @onclick='() => SortBy("updated")'>
-                                    📅 Updated @(_sortBy == "updated" ? (_direction == "desc" ? "↓" : "↑") : "")
-                                </button>
-                                <button class='btn btn-sm @(_sortBy == "stars" ? "btn-light" : "btn-outline-light")'
-                                        @onclick='() => SortBy("stars")'>
-                                    ⭐ Stars @(_sortBy == "stars" ? (_direction == "desc" ? "↓" : "↑") : "")
-                                </button>
-                            </div>
-
-                            @if (_loading)
-                            {
-                                <div class="text-center text-white py-4">Đang tải...</div>
                             }
-                            else
-                            {
-                                <div class="row g-4">
-                                    @foreach (var repo in _repos)
-                                    {
-                                        <div class="col-12 col-md-6 col-lg-4">
-                                            <div class="card tw:rounded-xl tw:shadow-md tw:hover:shadow-2xl tw:transition tw:duration-300 tw:bg-white tw:border-0 tw:hover:-translate-y-1 tw:h-full">
-                                                <div class="card-body d-flex flex-column">
-                                                    <h3 class="card-title tw:font-bold tw:text-lg tw:mb-2">🐙 @repo.Name</h3>
-                                                    @if (!string.IsNullOrEmpty(repo.Description))
-                                                    {
-                                                        <p class="card-text tw:text-sm tw:text-gray-600 tw:flex-grow-1">@repo.Description</p>
-                                                    }
-                                                    <div class="tw:mt-2 tw:mb-3 d-flex gap-2 flex-wrap">
-                                                        @if (!string.IsNullOrEmpty(repo.Language))
-                                                        {
-                                                            <span class="badge bg-secondary">@repo.Language</span>
-                                                        }
-                                                        @if (repo.StargazersCount > 0)
-                                                        {
-                                                            <span class="badge bg-warning text-dark">⭐ @repo.StargazersCount</span>
-                                                        }
-                                                    </div>
-                                                    <a href="@repo.HtmlUrl" target="_blank" rel="noopener noreferrer"
-                                                       class="btn btn-sm btn-outline-dark tw:flex tw:items-center tw:gap-2 tw:hover:bg-gray-800 tw:hover:text-white d-inline-flex tw:mt-auto">
-                                                        <span>🔗</span> <span>Xem trên GitHub</span>
-                                                    </a>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    }
-                                </div>
-
-                                @if (_totalPages > 1)
-                                {
-                                    <div class="d-flex justify-content-center align-items-center gap-3 mt-4">
-                                        <button class="btn btn-sm btn-outline-light" disabled="@(_currentPage <= 1)"
-                                                @onclick="() => GoToPage(_currentPage - 1)">
-                                            ‹ Prev
-                                        </button>
-                                        <span class="text-white">Page @_currentPage / @_totalPages</span>
-                                        <button class="btn btn-sm btn-outline-light" disabled="@(_currentPage >= _totalPages)"
-                                                @onclick="() => GoToPage(_currentPage + 1)">
-                                            Next ›
-                                        </button>
-                                    </div>
-    }
- }
-
-                        }
-                            </div>
-                        </div>
-                    </div>
-                    <!-- Nhóm Email -->
-                    <div class="container my-5">
-                        <!-- Tiêu đề -->
-                        <h2 class="tw:text-2xl tw:!font-bold tw:!text-white tw:!mb-6 d-flex align-items-center">
-                            <button type="button" class="section-toggle" @onclick='() => ToggleSection("email")'
-                                    aria-expanded="@AriaExpanded("email")" aria-controls="email-body">
-                                <span>📧 Email</span>
-                                <span class="section-chevron @(IsExpanded("email") ? "open" : "")" aria-hidden="true">▾</span>
-                            </button>
-                        </h2>
-
-                        <!-- Grid -->
-                        <div class="section-body @(IsExpanded("email") ? "open" : "")" id="email-body">
-                            <div class="section-body-inner">
-                                <div class="row g-4">
-                            <!-- Card 1 -->
-                            <div class="col-12 col-md-6 col-lg-4">
-                                <div
-                                    class="card tw:rounded-xl tw:shadow-md tw:hover:shadow-2xl tw:transition tw:duration-300 tw:bg-white tw:border-0 tw:hover:-translate-y-1">
-                                    <div class="card-body">
-                                        <h3 class="card-title tw:font-bold tw:text-lg tw:mb-2">
-                                            ✉️ Liên hệ qua Email
-                                        </h3>
-                                        <p class="card-text tw:text-sm tw:text-gray-600">
-                                            Bạn có thể gửi email trực tiếp cho tôi qua địa chỉ: hkstudioentertainment@gmail.com
-                                        </p>
-                                        <a href="mailto:hkstudioentertainment@gmail.com"
-                                            class="btn btn-sm btn-outline-info tw:mt-3 tw:flex tw:items-center tw:gap-2 tw:hover:bg-gray-800 tw:hover:!text-white">
-                                            <span>📨</span> <span>Gửi Email</span>
-                                        </a>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                            </div>
                         </div>
                     </div>
                 </div>
             </div>
+        }
+
+        <!-- Nhóm GitHub -->
+        <div class="nd-section" style="--nd-acc: #d7dde4; --nd-on: #07070f">
+            <h2 class="tw:m-0">
+                <button type="button" class="section-toggle" @onclick='() => ToggleSection("github")'
+                        aria-expanded="@AriaExpanded("github")" aria-controls="github-body">
+                    <span class="nd-card-badge" aria-hidden="true">&lt;/&gt;</span>
+                    <span class="nd-section-title">GitHub</span>
+                    <span class="nd-count">repo</span>
+                    <span class="section-chevron @(IsExpanded("github") ? "open" : "")" aria-hidden="true">▾</span>
+                </button>
+            </h2>
+            <div class="section-body @(IsExpanded("github") ? "open" : "")" id="github-body">
+                <div class="section-body-inner">
+                    <div class="nd-grid">
+                        <a class="nd-card" href="https://github.com/HKStudio011" target="_blank" rel="noopener noreferrer">
+                            <div class="tw:flex tw:items-center tw:gap-3">
+                                <span class="nd-card-badge" aria-hidden="true">&lt;/&gt;</span>
+                                <span class="nd-card-name">HK Studio</span>
+                            </div>
+                            <p class="nd-card-tag">Tổng hợp Repo của tôi</p>
+                            <span class="nd-card-cta">Xem trên GitHub</span>
+                        </a>
+                    </div>
+
+                    @if (_gitHubError)
+                    {
+                        <div class="nd-error tw:mx-4 tw:mb-4">
+                            <div class="tw:font-bold tw:mb-1">Không thể tải danh sách repo</div>
+                            @if (_errorCode > 0)
+                            {
+                                <div class="tw:text-sm">Máy chủ trả về lỗi (<span class="tw:font-bold">@_errorCode</span>). Thử lại sau.</div>
+                            }
+                            @if (_errorCode == 403)
+                            {
+                                <div class="tw:text-sm tw:opacity-70">GitHub API giới hạn 60 request/giờ. Vui lòng thử lại sau.</div>
+                            }
+                            <a href="https://github.com/HKStudio011" target="_blank" rel="noopener noreferrer" class="nd-btn tw:mt-3">
+                                🔗 Xem trực tiếp trên GitHub
+                            </a>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="tw:flex tw:gap-2 tw:px-4 tw:mb-4 tw:flex-wrap">
+                            <button type="button" class="nd-btn @(_sortBy == "updated" ? "active" : "")"
+                                    @onclick='() => SortBy("updated")'>
+                                📅 Updated @(_sortBy == "updated" ? (_direction == "desc" ? "↓" : "↑") : "")
+                            </button>
+                            <button type="button" class="nd-btn @(_sortBy == "stars" ? "active" : "")"
+                                    @onclick='() => SortBy("stars")'>
+                                ⭐ Stars @(_sortBy == "stars" ? (_direction == "desc" ? "↓" : "↑") : "")
+                            </button>
+                        </div>
+
+                        @if (_loading)
+                        {
+                            <div class="tw:text-center tw:py-4 tw:opacity-70">Đang tải...</div>
+                        }
+                        else
+                        {
+                            <div class="nd-grid">
+                                @foreach (var repo in _repos)
+                                {
+                                    <div class="nd-card">
+                                        <div class="tw:flex tw:items-center tw:gap-3">
+                                            <span class="nd-card-badge" aria-hidden="true">&lt;/&gt;</span>
+                                            <span class="nd-card-name">@repo.Name</span>
+                                        </div>
+                                        @if (!string.IsNullOrEmpty(repo.Description))
+                                        {
+                                            <p class="nd-card-tag">@repo.Description</p>
+                                        }
+                                        <div class="tw:mb-3 tw:flex tw:gap-2 tw:flex-wrap">
+                                            @if (!string.IsNullOrEmpty(repo.Language))
+                                            {
+                                                <span class="nd-repo-badge">@repo.Language</span>
+                                            }
+                                            @if (repo.StargazersCount > 0)
+                                            {
+                                                <span class="nd-repo-badge">⭐ @repo.StargazersCount</span>
+                                            }
+                                        </div>
+                                        <a href="@repo.HtmlUrl" target="_blank" rel="noopener noreferrer" class="nd-btn">
+                                            🔗 Xem trên GitHub
+                                        </a>
+                                    </div>
+                                }
+                            </div>
+
+                            @if (_totalPages > 1)
+                            {
+                                <div class="tw:flex tw:justify-center tw:items-center tw:gap-3 tw:py-4">
+                                    <button type="button" class="nd-btn" disabled="@(_currentPage <= 1)"
+                                            @onclick="() => GoToPage(_currentPage - 1)">
+                                        ‹ Prev
+                                    </button>
+                                    <span class="tw:text-sm">Page @_currentPage / @_totalPages</span>
+                                    <button type="button" class="nd-btn" disabled="@(_currentPage >= _totalPages)"
+                                            @onclick="() => GoToPage(_currentPage + 1)">
+                                        Next ›
+                                    </button>
+                                </div>
+                            }
+                        }
+                    }
+                </div>
+            </div>
         </div>
-        <a href="https://ko-fi.com/kishimahayato" target="_blank" rel="noopener noreferrer"
-           class="donate-btn tw:inline-flex tw:items-center tw:gap-3 tw:px-8 tw:py-5 tw:rounded-full tw:text-xl tw:font-bold tw:transition tw:duration-300 tw:cursor-pointer tw:bottom-12 tw:fixed tw:right-15 tw:z-50"
-           style="background: linear-gradient(135deg, #29b9f3 0%, #7C3AED 100%); box-shadow: 0 0 20px rgba(41, 185, 243, 0.4);">
-            <span class="tw:animate-pulse tw:duration-[800ms]">☕</span>
-            <span class="tw:text-white tw:drop-shadow-md">Donate</span>
+
+        <footer class="nd-footer">
+            <a href="mailto:hkstudioentertainment@gmail.com">hkstudioentertainment@gmail.com</a>
+        </footer>
+
+        <a href="https://ko-fi.com/kishimahayato" target="_blank" rel="noopener noreferrer" class="nd-donate">
+            <span>☕</span>
+            <span>Donate</span>
         </a>
     </div>
-
 </div>
 
-
-
-<style>
-@@keyframes heartbeat {
-    0%, 100% { transform: scale(1); }
-    14% { transform: scale(1.15); }
-    28% { transform: scale(1); }
-    42% { transform: scale(1.15); }
-    70% { transform: scale(1); }
-}
-.donate-btn:hover {
-    transform: translateY(-4px) scale(1.05);
-    box-shadow: 0 0 40px rgba(41, 185, 243, 0.8), 0 0 80px rgba(124, 58, 237, 0.6);
-    filter: brightness(1.2);
-    animation: heartbeat 0.6s ease-in-out infinite !important;
-}
-.donate-btn {
-    animation: heartbeat 2s ease-in-out infinite;
-}
-.section-toggle {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    width: 100%;
-    padding: 0;
-    background: transparent;
-    border: 0;
-    color: inherit;
-    font: inherit;
-    text-align: left;
-    cursor: pointer;
-}
-.section-toggle:focus-visible {
-    outline: 2px solid #7c3aed;
-    outline-offset: 4px;
-    border-radius: 4px;
-}
-.section-chevron {
-    display: inline-block;
-    font-size: 1.25rem;
-    transition: transform .2s ease;
-}
-.section-chevron.open {
-    transform: rotate(180deg);
-}
-.section-body {
-    display: grid;
-    grid-template-rows: 0fr;
-    visibility: hidden;
-    transition: grid-template-rows .25s ease, visibility 0s linear .25s;
-}
-.section-body.open {
-    grid-template-rows: 1fr;
-    visibility: visible;
-    transition: grid-template-rows .25s ease, visibility 0s;
-}
-.section-body-inner {
-    min-height: 0;
-    overflow: hidden;
-}
-</style>
-
 <script type="module">
-    // case 1
     import { $, testViteLibrary, initNeatGradient } from '/js/assets/main.js';
 
     $(document).ready(function ()
@@ -804,8 +181,70 @@
 
 </script>
 
-
 @code {
+    // ---- Channel data: single source of truth. URLs are C# strings, so they use a
+    // single @ (Razor @@ escaping only applies in markup — not here).
+
+    private record ChannelLink(string Name, string Tagline, string Url, bool IsNew = false);
+
+    private record SocialSection(string Id, string Label, string Glyph, string Accent, string OnAccent,
+        IReadOnlyList<ChannelLink> Channels);
+
+    private static readonly (string Name, string Tagline)[] FiveChannels =
+    {
+        ("HK Studio", "Thứ bạn cần, tôi không có. Thứ tôi có, bạn không cần"),
+        ("[HK] Không Biết Làm Nhạc", "Không có gì hay ho để xem đâu"),
+        ("[HK] Không Animation Lắm Đâu", "Animation là gì? Có ăn được không?"),
+        ("[HK] Mì Gói Cuối Tháng", "Lại mì à?! Ngán lắm rồi!"),
+        ("[HK] Gà Gamer", "Kỹ năng có hạn, tự tin có thừa. Chơi mãi vẫn gà."),
+    };
+
+    private static readonly string[] FiveHandles =
+    {
+        "hkstudio011", "hkkhongbietlamnhac", "hkkhonganimationlamdau", "hkmigoicuoithang", "hkgagamer",
+    };
+
+    // Threads channel 3's handle (the variant with an extra "t") is the real account — verified via og:title 2026-12-23. Do not "fix".
+    private static readonly string[] ThreadsHandles =
+    {
+        "hkstudio011", "hkkhongbietlamnhac", "hktkhonganimationlamdau", "hkmigoicuoithang", "hkgagamer",
+    };
+
+    private static readonly string[] FacebookIds =
+    {
+        "61582073654766", "61592108753348", "61591578946070", "61582660790647", "61582186600305",
+    };
+
+    private static IReadOnlyList<ChannelLink> Five(string prefix, string[]? ids = null)
+    {
+        ids ??= FiveHandles;
+        return FiveChannels.Select((c, i) => new ChannelLink(c.Name, c.Tagline, prefix + ids[i])).ToList();
+    }
+
+    private static readonly List<ChannelLink> YouTubeChannels = new(Five("https://www.youtube.com/@"))
+    {
+        new("HK Studio EN", "Same chaos, new language.", "https://www.youtube.com/@HKStudioEN", true),
+        new("HK Studio ZH", "还是熟悉的味道。", "https://www.youtube.com/@HKStudioZH", true),
+    };
+
+    private static readonly List<SocialSection> Sections = new()
+    {
+        new("youtube", "YouTube", "▶", "#ff0033", "#ffffff", YouTubeChannels),
+        new("tiktok", "TikTok", "♪", "#25f4ee", "#07070f", Five("https://www.tiktok.com/@")),
+        new("facebook", "Facebook", "f", "#1877f2", "#ffffff",
+            Five("https://www.facebook.com/profile.php?id=", FacebookIds)),
+        new("instagram", "Instagram", "◎", "#e1306c", "#ffffff", Five("https://www.instagram.com/")),
+        new("threads", "Threads", "@", "#c9cdd3", "#07070f", Five("https://www.threads.com/@", ThreadsHandles)),
+        new("email", "Email", "✉", "#ffc600", "#07070f", new[]
+        {
+            new ChannelLink("Liên hệ qua Email",
+                "Bạn có thể gửi email trực tiếp cho tôi qua địa chỉ: hkstudioentertainment@gmail.com",
+                "mailto:hkstudioentertainment@gmail.com"),
+        }),
+    };
+
+    // ---- GitHub repos ----
+
     private List<RepoInfo> _repos = new();
     private int _currentPage = 1;
     private int _totalPages = 1;
@@ -814,6 +253,8 @@
     private int _errorCode;
     private string _sortBy = "updated";
     private string _direction = "desc";
+
+    // ---- Collapsible sections ----
 
     private const string ExpandedSectionsStorageKey = "hk-expanded-sections";
 

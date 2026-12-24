@@ -175,6 +175,47 @@ body {
   animation: heartbeat .6s ease-in-out infinite;
 }
 
+/* ---- counts, buttons, badges, error, footer ---- */
+.nd-count { margin-left: auto; color: var(--nd-muted); font-size: .85rem; font-weight: 300; }
+.nd-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  background: transparent;
+  border: 1px solid var(--nd-border);
+  border-radius: 999px;
+  color: var(--nd-text);
+  font: inherit;
+  font-size: .85rem;
+  font-weight: 500;
+  padding: 7px 16px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background .15s ease, border-color .15s ease;
+}
+.nd-btn:hover:not(:disabled) { background: rgba(255, 255, 255, .08); border-color: var(--nd-acc, var(--nd-border)); }
+.nd-btn:focus-visible { outline: 2px solid #7c3aed; outline-offset: 2px; }
+.nd-btn:disabled { opacity: .4; cursor: not-allowed; }
+.nd-btn.active { background: var(--nd-acc); color: var(--nd-on); border-color: var(--nd-acc); }
+.nd-repo-badge {
+  display: inline-block;
+  background: rgba(255, 255, 255, .08);
+  color: var(--nd-text);
+  font-size: .75rem;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+.nd-error {
+  border: 1px solid var(--nd-border);
+  border-radius: var(--nd-radius);
+  background: var(--nd-card);
+  padding: 24px;
+  text-align: center;
+}
+.nd-footer { margin-top: 40px; text-align: center; font-size: .85rem; }
+.nd-footer a { color: var(--nd-muted); text-decoration: none; }
+.nd-footer a:hover { color: var(--nd-text); }
+
 /* ---- motion ---- */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
